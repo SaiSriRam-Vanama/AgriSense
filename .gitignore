@@ -1,0 +1,55 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Training artifacts
+catboost_info/
+
+# Documents (keep README.md, exclude all others)
+*.md
+!README.md
+
+# PDFs
+*.pdf
+
+# Other docs
+*.txt
+!requirements.txt
+
+# Generated output
+Ouputforpaper/
+
+# Drawio diagrams
+*.drawio
+
+# Old/unused model artifacts
+models/ml_metrics.csv
+models/ml_model_comparison.png
+models/catboost_confusion_matrix.png
+models/cnn_confusion_matrix.png
+models/cnn_history_acc.png
+models/cnn_history_loss.png
+
+# Generated plots (analytics)
+models/gujarat_analytics/
+
+# Generated background
+data/background_concept.jpg
+data/train_vs_test_classifier_line.png
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
