@@ -79,7 +79,7 @@ if %errorlevel% equ 0 (
     echo.
     echo Next steps:
     echo   1. Review the plots in models\cnn_plots\
-    echo   2. Run the PyQt app: python pyqt_app\user_mode_glassmorphism.py
+    echo   2. Run the PyQt app: python pyqt_app\app_modern.py
     echo   3. Test with soil images to verify predictions
     echo.
 ) else (

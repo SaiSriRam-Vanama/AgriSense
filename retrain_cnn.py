@@ -106,7 +106,7 @@ def main():
             print("Evaluation plots saved at: models/cnn_plots/")
             print("\nNext steps:")
             print("  1. Review the plots in models/cnn_plots/")
-            print("  2. Run the PyQt app: python pyqt_app/user_mode_glassmorphism.py")
+            print("  2. Run the PyQt app: python pyqt_app/app_modern.py")
             print("  3. Test with soil images to verify predictions")
             print("\n")
         else:

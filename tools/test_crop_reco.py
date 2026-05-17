@@ -1,7 +1,7 @@
 import pandas as pd
 import joblib
 from pathlib import Path
-from pyqt_app.user_mode_glassmorphism import get_soil_metrics_for_region, get_crop_recommendation
+from pyqt_app.app_modern import compute_metrics_from_datasets, get_crop_recommendation
 
 try:
     guj_df = pd.read_excel('data/DATA_SET_WITH_CROP_TYPE.xlsx')
@@ -23,6 +23,6 @@ soils = ['Alluvial soil','Black Soil','Clay soil','Red soil']
 for region in regions:
     print(f"\nRegion: {region}")
     for soil in soils:
-        metrics = get_soil_metrics_for_region(soil, region, guj_df)
-        crop = get_crop_recommendation(region, metrics, cat_model, guj_df)
+        metrics = compute_metrics_from_datasets(region, soil, guj_df, None)
+        crop = get_crop_recommendation(region, metrics, cat_model, guj_df, None)
         print(f"  Soil={soil:13s} -> Crop={crop}")

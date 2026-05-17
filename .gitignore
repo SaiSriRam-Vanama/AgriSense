@@ -28,6 +28,7 @@ Ouputforpaper/
 
 # Drawio diagrams
 *.drawio
+Untitled Diagram*.png
 
 # Old/unused model artifacts
 models/ml_metrics.csv

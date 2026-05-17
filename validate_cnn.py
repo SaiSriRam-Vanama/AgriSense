@@ -120,7 +120,7 @@ for cls in classes:
 print('\n[8] APPLICATION INTEGRATION')
 print('-' * 80)
 # Check PyQt
-pyqt_file = Path('pyqt_app/user_mode_glassmorphism.py')
+pyqt_file = Path('pyqt_app/app_modern.py')
 if pyqt_file.exists():
     content = pyqt_file.read_text()
     if 'EfficientNetB0' in content:

@@ -230,36 +230,52 @@ pip install -r requirements.txt
 
 ## Usage
 
-### PyQt5 Desktop App
+The system has two distinct interfaces: **User Mode** (PyQt5 desktop app) for end-users to get crop recommendations from soil images, and **Faculty Mode** (Streamlit web dashboard) for researchers/analysts to explore models and data.
+
+---
+
+### User Mode (PyQt5 Desktop App)
 
 ```bash
 python pyqt_app/app_modern.py
 ```
 
-Workflow within the app:
+This is the primary end-user interface. **What it shows:**
+
+- **Soil image upload** -- browse and select a soil photo from your device.
+- **CNN soil classification result** -- predicted soil type (Alluvial / Black / Clay / Red) with confidence.
+- **Region selection** -- dropdown to choose Gujarat or Others.
+- **Soil metrics panel** -- auto-populated N, P, K, pH, Temperature, Humidity, Rainfall values based on the selected region and predicted soil type.
+- **Crop recommendation** -- the final predicted crop name displayed prominently.
+- **Modern glassmorphism UI** -- styled with cards, gradients, and a dark theme.
+
+Workflow:
 1. Upload a soil image using the Browse button.
 2. Click "Detect Soil Type" -- CNN classifies the image.
 3. Select a region from the dropdown (Gujarat or Others).
 4. Click "Generate Metrics" -- soil parameters auto-populate.
 5. Click "Predict Best Crop" -- view recommendation.
 
-### Streamlit Faculty Dashboard
+---
+
+### Faculty Mode (Streamlit Dashboard)
 
 ```bash
 streamlit run streamlit_app/faculty_mode.py
 ```
 
-The Streamlit dashboard provides a comprehensive analytics interface with 8 pages:
-- Dataset Overview -- summary cards and previews for all 3 datasets
-- CNN Soil Classification -- architecture details, training history, confusion matrix
-- Gujarat Soil Analytics -- dataset statistics, ML results, advanced visualizations
-- Crop Recommendation ML -- model-wise analysis, comparison graphs
-- Model Comparison -- side-by-side performance across datasets
-- Feature Importance Analysis -- key predictor identification
-- Summary & Insights -- consolidated findings
-- Research Paper Tables -- publication-ready data tables
+This is an analytics dashboard for faculty, researchers, and data analysts. **What it shows:**
 
-Each section includes interactive tabs, download buttons for graphs, and dynamic model selection.
+1. **Dataset Overview** -- summary statistics, row counts, column previews, and interactive tables for all 3 datasets (soil images, Gujarat lab data, Kaggle crop data).
+2. **CNN Soil Classification** -- model architecture summary, training/validation accuracy and loss curves, confusion matrix, and per-class classification report.
+3. **Gujarat Soil Analytics** -- statistical summaries of Gujarat lab data, ML model performance on the Gujarat subset, and advanced visualizations (pair plots, correlation heatmaps, feature distributions).
+4. **Crop Recommendation ML** -- per-algorithm performance metrics (Logistic Regression, Random Forest, XGBoost, LightGBM, CatBoost) with accuracy bar charts, confusion matrices, and classification reports.
+5. **Model Comparison** -- side-by-side accuracy, precision, recall, and F1-score comparisons across all 5 algorithms and both datasets.
+6. **Feature Importance Analysis** -- bar charts and SHAP-style summaries showing which soil parameters most influence predictions.
+7. **Summary & Insights** -- consolidated key findings, best-performing models, and actionable takeaways.
+8. **Research Paper Tables** -- publication-ready formatted tables for inclusion in academic papers.
+
+Each page includes interactive tabs, download buttons for high-resolution graphs, and dynamic model selection dropdowns.
 
 ---
 
